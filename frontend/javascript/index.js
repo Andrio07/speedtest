@@ -524,3 +524,84 @@ function numberToText(value) {
   if (value < 100) return value.toFixed(1);
   return value.toFixed(0);
 }
+
+/* panjerina-panel */
+(function () {
+  const init = () => {
+    const old = document.querySelector('.gauge-layout');
+    if (!old || document.querySelector('.pj')) return;
+    const marks = [0, 5, 10, 50, 100, 250, 500, 1000, 2000];
+    const pos = (v) => {
+      if (v >= 2000) return 1;
+      const i = marks.findIndex((m) => m > v) - 1;
+      return (i + (v - marks[i]) / (marks[i + 1] - marks[i])) / (marks.length - 1);
+    };
+    const xy = (p, r) => {
+      const a = ((135 + p * 270) * Math.PI) / 180;
+      return [150 + r * Math.cos(a), 150 + r * Math.sin(a)];
+    };
+    const ticks = marks.map((m, i) => {
+      const [x, y] = xy(i / 8, 94);
+      return `<text x="${x}" y="${y + 4}">${m}</text>`;
+    }).join('');
+    const arc = `M ${xy(0, 122)} A 122 122 0 1 1 ${xy(1, 122)}`;
+    const side = (id, name, arrow) =>
+      `<div class="pj-side" id="pj-${id}"><i>${arrow}</i><span>${name}</span><b>0</b><small>Mbps</small></div>`;
+    old.insertAdjacentHTML('beforebegin', `<section class="pj">
+      ${side('ul', 'Unggah', '▲')}
+      <svg viewBox="0 0 300 300" role="img" aria-label="Speedometer">
+        <circle class="pj-rim" cx="150" cy="150" r="142"/>
+        <path class="pj-track" d="${arc}"/>
+        <path class="pj-fill" d="${arc}" pathLength="100"/>
+        ${ticks}
+        <g class="pj-needle"><path d="M147 150 L150 46 L153 150 Z"/></g>
+        <circle class="pj-hub" cx="150" cy="150" r="12"/>
+        <text class="pj-now" x="150" y="215">0</text><text x="150" y="234">Mbps</text>
+      </svg>
+      ${side('dl', 'Unduh', '▼')}
+      <p>Ping <b id="pj-ping">-</b> ms <span></span> Jitter <b id="pj-jit">-</b> ms</p>
+    </section>`);
+    const q = (s) => document.querySelector(s);
+    const show = (v) => {
+      q('.pj-needle').style.transform = `rotate(${-135 + pos(v) * 270}deg)`;
+      q('.pj-fill').style.strokeDashoffset = 100 - pos(v) * 100;
+      q('.pj-now').textContent = v;
+    };
+    const watch = (src, fn) => {
+      const el = document.getElementById(src);
+      new MutationObserver(() => fn(el.textContent.trim()))
+        .observe(el, { childList: true, characterData: true, subtree: true });
+    };
+    const last = {};
+    const speed = (id) => (t) => {
+      const v = parseFloat(t) || 0;
+      if (last[id] === v) return;
+      last[id] = v;
+      q(`#pj-${id} b`).textContent = v;
+      if (v > 0) {
+        document.querySelectorAll('.pj-side').forEach((e) => e.classList.toggle('on', e.id === `pj-${id}`));
+        show(v);
+      } else if (!last.dl && !last.ul) show(0);
+    };
+    watch('download-speed', speed('dl'));
+    watch('upload-speed', speed('ul'));
+    watch('ping', (t) => (q('#pj-ping').textContent = t));
+    watch('jitter', (t) => (q('#pj-jit').textContent = t));
+    document.querySelector('footer').insertAdjacentHTML('afterbegin',
+      '<ul class="pj-svc"><li>Digital Solutions</li><li>Online Store</li><li>Cloud Services</li><li>IT &amp; Tech Services</li><li>Business Partnership</li></ul>');
+    const SERVER = { name: 'Panjerina Server', lokasi: 'Kencong, Jember' };
+    q('.pj').insertAdjacentHTML('beforeend', `<div class="pj-info">
+      <div><small>Kamu</small><b id="pj-isp">mendeteksi...</b><span id="pj-ip"></span></div>
+      <div><small>Server unduh &amp; unggah</small><b>${SERVER.name}</b><span>${SERVER.lokasi}</span></div></div>`);
+    fetch('backend/getIP.php?isp=true&r=' + Math.random())
+      .then((r) => r.json())
+      .then((d) => {
+        const [ip, ...isp] = d.processedString.split(' - ');
+        q('#pj-ip').textContent = ip;
+        q('#pj-isp').textContent = isp.join(' - ') || 'ISP tidak dikenali';
+      })
+      .catch(() => (q('#pj-isp').textContent = 'ISP tidak terdeteksi'));
+    show(0);
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', init) : init();
+})();

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <meta name="description"
-    content="Free and Open Source Speedtest. Run it right now in your browser, or self-host on a PHP, Golang, Rust or Node server. License: LGPL." />
-  <link rel="shortcut icon" href="frontend/images/favicon.svg" />
+    content="Tes kecepatan internet dari Panjerina Digital." />
+  <link rel="shortcut icon" href="images/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="images/icon-192.png" />
   <meta name="theme-color" content="#000000" />
@@ -17,24 +17,24 @@
   </script>
   <script type="text/javascript" src="frontend/javascript/index.js"></script>
   <link rel="stylesheet" type="text/css" href="frontend/styling/index.css" />
-  <title>LibreSpeed - Free and Open Source Speedtest</title>
+  <title>Panjerina Speedtest</title>
 </head>
 
 <body>
   <header>
-    <img src="frontend/images/logo.svg" alt="LibreSpeed" />
+    <img src="frontend/images/logo.png" alt="Panjerina Digital" />
   </header>
   <main>
-    <h1>Free and Open Source Speedtest.</h1>
-    <p class="tagline">No Flash, No Java, No Websockets, No Bullsh*t</p>
+    <h1>Cek kecepatan internetmu</h1>
+    <p class="tagline">One Ecosystem. Many Possibilities.</p>
 
     <div class="server-selector">
       <div class="chosen">
         <div class="chevron">
           <img src="frontend/images/chevron.svg" alt="select..." />
         </div>
-        <p>current server</p>
-        <h2 id="selected-server">searching nearest server...</h2>
+        <p>server saat ini</p>
+        <h2 id="selected-server">mencari server terdekat...</h2>
       </div>
       <ul class="servers"></ul>
       <p class="sponsor" id="sponsor">&nbsp;</p>
@@ -56,14 +56,14 @@
         <div class="progress"></div>
         <div class="speed"></div>
         <h1><span id="download-speed">00</span> Mbps</h1>
-        <h2>Download</h2>
+        <h2>Unduh</h2>
       </div>
 
       <div class="gauge upload" id="upload-gauge">
         <div class="progress"></div>
         <div class="speed"></div>
         <h1><span id="upload-speed">00</span> Mbps</h1>
-        <h2>Upload</h2>
+        <h2>Unggah</h2>
       </div>
 
       <div class="jitter hidden">
@@ -73,12 +73,13 @@
     </div>
 
     <button class="small inverted hidden" id="share-results">
-      Share results
+      Bagikan hasil
     </button>
   </main>
   <footer>
+    <p class="brand"><a href="https://panjerina.my.id">Panjerina Digital</a>, berbasis LibreSpeed</p>
     <p class="source">
-      <a href="stability.html">stability test</a> | <a href="https://github.com/librespeed/speedtest">source code</a>
+      <a href="stability.html">tes stabilitas</a> | <a href="https://github.com/Andrio07/speedtest">kode sumber</a>
     </p>
   </footer>
 
@@ -87,7 +88,7 @@
       <img src="frontend/images/close-button.svg" alt="Close" />
     </div>
     <img id="results" src="" alt="Test results in graphical form" />
-    <button id="copy-link">Copy link</button>
+    <button id="copy-link">Salin tautan</button>
   </dialog>
 
   <dialog id="privacy">
